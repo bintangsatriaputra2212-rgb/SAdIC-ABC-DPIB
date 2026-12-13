@@ -1,0 +1,491 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes aurora-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(-6%, 0, 0) scaleX(1) scaleY(1) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(7%, 18px, 0) scaleX(1.08) scaleY(1.12) rotate(3deg);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(6%, -8px, 0) scaleX(1.04) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-8%, 14px, 0) scaleX(0.95) rotate(-3deg);
+  }
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(8deg);
+  }
+}
+
+@keyframes moon-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes clock-ring {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(-8deg);
+  }
+  30% {
+    transform: rotate(8deg);
+  }
+  45% {
+    transform: rotate(-6deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes thruster-flicker {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleY(1.35);
+    opacity: 1;
+  }
+}
+
+@keyframes gayung-pour {
+  0% {
+    opacity: 0;
+    transform: translate3d(16px, -12px, 0) rotate(14deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) rotate(-32deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-2px, 2px, 0) rotate(-40deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(14px, -8px, 0) rotate(8deg);
+  }
+}
+
+@keyframes water-stream-pour {
+  0%,
+  12% {
+    opacity: 0;
+    stroke-dashoffset: 68;
+  }
+  24% {
+    opacity: 0.92;
+    stroke-dashoffset: 32;
+  }
+  72% {
+    opacity: 0.92;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes soil-ripple {
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  45% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes cat-purr {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-0.8px, -0.6px, 0);
+  }
+  50% {
+    transform: translate3d(0.8px, 0.5px, 0);
+  }
+  75% {
+    transform: translate3d(-0.6px, 0.5px, 0);
+  }
+}
+
+@keyframes cat-lick-paw {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(3px, -7px, 0) rotate(-18deg);
+  }
+  65% {
+    transform: translate3d(1px, -3px, 0) rotate(-8deg);
+  }
+}
+
+@keyframes water-drop-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.75);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(1);
+  }
+}
+
+@keyframes flower-fall-side {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(16px, 24px, 0) rotate(42deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(26px, 42px, 0) rotate(78deg);
+  }
+}
+
+@keyframes chair-swivel {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-7deg) scale(1.03);
+  }
+  70% {
+    transform: rotate(6deg) scale(1.03);
+  }
+}
+
+@keyframes poster-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(-2.4deg) translate3d(-1px, 1px, 0);
+  }
+  55% {
+    transform: rotate(2.1deg) translate3d(1px, -0.5px, 0);
+  }
+  80% {
+    transform: rotate(-1.2deg) translate3d(0, 0.5px, 0);
+  }
+}
+
+@keyframes rgb-key-pulse {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes moba-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moba-glint-sweep {
+  0% {
+    transform: translate3d(-140%, -140%, 0) rotate(35deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  55% {
+    transform: translate3d(140%, 140%, 0) rotate(35deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(140%, 140%, 0) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes moba-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes moba-sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-soft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fade-up-soft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up-soft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fade-up-soft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.animate-aurora-1 {
+  animation: aurora-drift-1 16s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: aurora-drift-2 20s ease-in-out infinite;
+}
+
+.animate-sun-pulse {
+  animation: sun-pulse 9s ease-in-out infinite;
+}
+
+.animate-moon-float {
+  animation: moon-float 8s ease-in-out infinite;
+}
+
+.animate-clock-ring {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: clock-ring 0.6s ease-in-out 2;
+}
+
+.animate-thruster {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: thruster-flicker 0.14s ease-in-out infinite;
+}
+
+.animate-gayung-pour {
+  transform-box: fill-box;
+  transform-origin: 70% 45%;
+  animation: gayung-pour 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-water-stream {
+  stroke-dasharray: 46 22;
+  animation: water-stream-pour 0.95s ease-in-out forwards;
+}
+
+.animate-soil-ripple {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: soil-ripple 0.95s ease-out forwards;
+}
+
+.animate-cat-purr {
+  animation: cat-purr 0.16s ease-in-out infinite;
+}
+
+.animate-cat-lick-paw {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: cat-lick-paw 0.45s ease-in-out infinite;
+}
+
+.animate-water-drop {
+  animation: water-drop-fall 0.65s ease-in both;
+}
+
+.animate-flower-fall {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: flower-fall-side 1.25s cubic-bezier(0.32, 0, 0.67, 0.85) forwards;
+}
+
+.animate-chair-swivel {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: chair-swivel 0.55s ease-in-out;
+}
+
+.animate-poster-wiggle {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: poster-wiggle 0.32s ease-in-out;
+}
+
+.animate-rgb-key {
+  animation: rgb-key-pulse 1.9s ease-in-out infinite;
+}
+
+.animate-moba-spin {
+  animation: moba-ring-spin 5.5s linear infinite;
+}
+
+.animate-moba-spin-fast {
+  animation: moba-ring-spin 3.4s linear infinite;
+}
+
+.animate-moba-glint {
+  animation: moba-glint-sweep 3.2s ease-in-out infinite;
+}
+
+.animate-moba-glow {
+  animation: moba-glow-pulse 2.4s ease-in-out infinite;
+}
+
+.animate-moba-sparkle {
+  animation: moba-sparkle-twinkle 1.8s ease-in-out infinite;
+}
+
+.studio-interactive-obj,
+.studio-interactive-obj:focus,
+.studio-interactive-obj:focus-visible,
+.studio-interactive-obj:hover,
+.studio-interactive-obj:active {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay-1,
+  .animate-fade-up-delay-2,
+  .animate-fade-up-delay-3,
+  .animate-marquee,
+  .animate-aurora-1,
+  .animate-aurora-2,
+  .animate-sun-pulse,
+  .animate-moon-float,
+  .animate-clock-ring,
+  .animate-thruster,
+  .animate-gayung-pour,
+  .animate-water-stream,
+  .animate-soil-ripple,
+  .animate-cat-purr,
+  .animate-cat-lick-paw,
+  .animate-water-drop,
+  .animate-flower-fall,
+  .animate-chair-swivel,
+  .animate-poster-wiggle,
+  .animate-rgb-key,
+  .animate-moba-spin,
+  .animate-moba-spin-fast,
+  .animate-moba-glint,
+  .animate-moba-glow,
+  .animate-moba-sparkle {
+    animation: none !important;
+  }
+}
